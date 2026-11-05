@@ -9,10 +9,14 @@
 
 ## Запуск
 
-    python3 distributor.py           # последовательность y
-    python3 distributor.py --table   # таблица переходов Q -> Y
+    python distributor.py            # последовательность y
+    python distributor.py --table    # таблица переходов Q -> Y
+
+(Windows: `python`, Linux: `python3`)
 
 Ожидаемый вывод: `3 2 1 2 3 1 2 3 2`
+
+Проект Quartus находится в каталоге `altera/`.
 
 ## Изменения в ветке feature
 
