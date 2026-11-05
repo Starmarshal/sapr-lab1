@@ -9,6 +9,8 @@
 
 ## Запуск
 
-    python3 distributor.py
+    python distributor.py            # Windows: python, Linux: python3
 
 Ожидаемый вывод: `3 2 1 2 3 1 2 3 2`
+
+Проект Quartus находится в каталоге `altera/`.
