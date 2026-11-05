@@ -9,8 +9,15 @@
 
 ## Запуск
 
-    python distributor.py            # Windows: python, Linux: python3
+    python distributor.py            # последовательность y
+    python distributor.py --table    # таблица переходов Q -> Y
+
+(Windows: `python`, Linux: `python3`)
 
 Ожидаемый вывод: `3 2 1 2 3 1 2 3 2`
 
 Проект Quartus находится в каталоге `altera/`.
+
+## Изменения в ветке feature
+
+Добавлен ключ `--table`: вывод таблицы переходов регистра и распределителя.

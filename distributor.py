@@ -1,3 +1,5 @@
+import sys
+
 WIDTH = 9
 START = 1 << (WIDTH - 1)
 Y_BY_STATE = {
@@ -14,10 +16,15 @@ def shift_right_2(q):
 def run(steps=9):
     q, out = START, []
     for _ in range(steps):
-        out.append(Y_BY_STATE[q])
+        out.append((q, Y_BY_STATE[q]))
         q = shift_right_2(q)
     return out
 
 
 if __name__ == "__main__":
-    print(*run())
+    if "--table" in sys.argv:
+        print(" t  Q[8:0]     Y[2:0]  y")
+        for t, (q, y) in enumerate(run()):
+            print(f"{t:2}  {q:09b}  {1 << (y - 1):03b}     {y}")
+    else:
+        print(*(y for _, y in run()))
