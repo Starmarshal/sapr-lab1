@@ -1,0 +1,683 @@
+TimeQuest Timing Analyzer report for lab1
+Thu Nov 05 18:17:00 2026
+Quartus II 64-Bit Version 13.0.0 Build 156 04/24/2013 SJ Web Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. TimeQuest Timing Analyzer Summary
+  3. Parallel Compilation
+  4. SDC File List
+  5. Clocks
+  6. Slow Model Fmax Summary
+  7. Slow Model Setup Summary
+  8. Slow Model Hold Summary
+  9. Slow Model Recovery Summary
+ 10. Slow Model Removal Summary
+ 11. Slow Model Minimum Pulse Width Summary
+ 12. Slow Model Setup: 'C'
+ 13. Slow Model Hold: 'C'
+ 14. Slow Model Minimum Pulse Width: 'C'
+ 15. Clock to Output Times
+ 16. Minimum Clock to Output Times
+ 17. Fast Model Setup Summary
+ 18. Fast Model Hold Summary
+ 19. Fast Model Recovery Summary
+ 20. Fast Model Removal Summary
+ 21. Fast Model Minimum Pulse Width Summary
+ 22. Fast Model Setup: 'C'
+ 23. Fast Model Hold: 'C'
+ 24. Fast Model Minimum Pulse Width: 'C'
+ 25. Clock to Output Times
+ 26. Minimum Clock to Output Times
+ 27. Multicorner Timing Analysis Summary
+ 28. Clock to Output Times
+ 29. Minimum Clock to Output Times
+ 30. Setup Transfers
+ 31. Hold Transfers
+ 32. Report TCCS
+ 33. Report RSKM
+ 34. Unconstrained Paths
+ 35. TimeQuest Timing Analyzer Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 1991-2013 Altera Corporation
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and its AMPP partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Altera Program License 
+Subscription Agreement, Altera MegaCore Function License 
+Agreement, or other applicable license agreement, including, 
+without limitation, that your use is for the sole purpose of 
+programming logic devices manufactured by Altera and sold by 
+Altera or its authorized distributors.  Please refer to the 
+applicable agreement for further details.
+
+
+
++-------------------------------------------------------------------------+
+; TimeQuest Timing Analyzer Summary                                       ;
++--------------------+----------------------------------------------------+
+; Quartus II Version ; Version 13.0.0 Build 156 04/24/2013 SJ Web Edition ;
+; Revision Name      ; lab1                                               ;
+; Device Family      ; Cyclone II                                         ;
+; Device Name        ; EP2C20F484C7                                       ;
+; Timing Models      ; Final                                              ;
+; Delay Model        ; Combined                                           ;
+; Rise/Fall Delays   ; Unavailable                                        ;
++--------------------+----------------------------------------------------+
+
+
+Parallel compilation was disabled, but you have multiple processors available. Enable parallel compilation to reduce compilation time.
++-------------------------------------+
+; Parallel Compilation                ;
++----------------------------+--------+
+; Processors                 ; Number ;
++----------------------------+--------+
+; Number detected on machine ; 20     ;
+; Maximum allowed            ; 1      ;
++----------------------------+--------+
+
+
++---------------------------------------------------+
+; SDC File List                                     ;
++---------------+--------+--------------------------+
+; SDC File Path ; Status ; Read at                  ;
++---------------+--------+--------------------------+
+; lab1.sdc      ; OK     ; Thu Nov 05 18:17:00 2026 ;
++---------------+--------+--------------------------+
+
+
++---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Clocks                                                                                                                                                                          ;
++------------+------+--------+-----------+-------+--------+------------+-----------+-------------+-------+--------+-----------+------------+----------+--------+--------+---------+
+; Clock Name ; Type ; Period ; Frequency ; Rise  ; Fall   ; Duty Cycle ; Divide by ; Multiply by ; Phase ; Offset ; Edge List ; Edge Shift ; Inverted ; Master ; Source ; Targets ;
++------------+------+--------+-----------+-------+--------+------------+-----------+-------------+-------+--------+-----------+------------+----------+--------+--------+---------+
+; C          ; Base ; 20.000 ; 50.0 MHz  ; 0.000 ; 10.000 ;            ;           ;             ;       ;        ;           ;            ;          ;        ;        ; { C }   ;
++------------+------+--------+-----------+-------+--------+------------+-----------+-------------+-------+--------+-----------+------------+----------+--------+--------+---------+
+
+
++--------------------------------------------------+
+; Slow Model Fmax Summary                          ;
++------------+-----------------+------------+------+
+; Fmax       ; Restricted Fmax ; Clock Name ; Note ;
++------------+-----------------+------------+------+
+; 115.34 MHz ; 115.34 MHz      ; C          ;      ;
++------------+-----------------+------------+------+
+This panel reports FMAX for every clock in the design, regardless of the user-specified clock periods.  FMAX is only computed for paths where the source and destination registers or ports are driven by the same clock.  Paths of different clocks, including generated clocks, are ignored.  For paths between a clock and its inversion, FMAX is computed as if the rising and falling edges are scaled along with FMAX, such that the duty cycle (in terms of a percentage) is maintained. Altera recommends that you always use clock constraints and other slack reports for sign-off analysis.
+
+
++--------------------------------+
+; Slow Model Setup Summary       ;
++-------+--------+---------------+
+; Clock ; Slack  ; End Point TNS ;
++-------+--------+---------------+
+; C     ; 11.330 ; 0.000         ;
++-------+--------+---------------+
+
+
++-------------------------------+
+; Slow Model Hold Summary       ;
++-------+-------+---------------+
+; Clock ; Slack ; End Point TNS ;
++-------+-------+---------------+
+; C     ; 0.633 ; 0.000         ;
++-------+-------+---------------+
+
+
+-------------------------------
+; Slow Model Recovery Summary ;
+-------------------------------
+No paths to report.
+
+
+------------------------------
+; Slow Model Removal Summary ;
+------------------------------
+No paths to report.
+
+
++----------------------------------------+
+; Slow Model Minimum Pulse Width Summary ;
++-------+-------+------------------------+
+; Clock ; Slack ; End Point TNS          ;
++-------+-------+------------------------+
+; C     ; 8.889 ; 0.000                  ;
++-------+-------+------------------------+
+
+
++------------------------------------------------------------------------------------------------------------------+
+; Slow Model Setup: 'C'                                                                                            ;
++--------+-----------------+-----------------+--------------+-------------+--------------+------------+------------+
+; Slack  ; From Node       ; To Node         ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++--------+-----------------+-----------------+--------------+-------------+--------------+------------+------------+
+; 11.330 ; Reg2R:inst|Q[2] ; Y[1]            ; C            ; C           ; 20.000       ; -2.606     ; 6.064      ;
+; 11.473 ; Reg2R:inst|Q[4] ; Y[1]            ; C            ; C           ; 20.000       ; -2.606     ; 5.921      ;
+; 11.482 ; Reg2R:inst|Q[6] ; Y[1]            ; C            ; C           ; 20.000       ; -2.606     ; 5.912      ;
+; 11.527 ; Reg2R:inst|Q[1] ; Y[2]            ; C            ; C           ; 20.000       ; -2.606     ; 5.867      ;
+; 11.536 ; Reg2R:inst|Q[0] ; Y[2]            ; C            ; C           ; 20.000       ; -2.606     ; 5.858      ;
+; 11.579 ; Reg2R:inst|Q[1] ; Y[0]            ; C            ; C           ; 20.000       ; -2.606     ; 5.815      ;
+; 11.615 ; Reg2R:inst|Q[0] ; Y[0]            ; C            ; C           ; 20.000       ; -2.606     ; 5.779      ;
+; 11.663 ; Reg2R:inst|Q[7] ; Y[0]            ; C            ; C           ; 20.000       ; -2.606     ; 5.731      ;
+; 11.757 ; Reg2R:inst|Q[3] ; Y[1]            ; C            ; C           ; 20.000       ; -2.606     ; 5.637      ;
+; 11.823 ; Reg2R:inst|Q[8] ; Y[2]            ; C            ; C           ; 20.000       ; -2.606     ; 5.571      ;
+; 11.867 ; Reg2R:inst|Q[1] ; Y[1]            ; C            ; C           ; 20.000       ; -2.606     ; 5.527      ;
+; 11.896 ; Reg2R:inst|Q[6] ; Y[0]            ; C            ; C           ; 20.000       ; -2.606     ; 5.498      ;
+; 11.977 ; Reg2R:inst|Q[8] ; Y[1]            ; C            ; C           ; 20.000       ; -2.606     ; 5.417      ;
+; 12.032 ; Reg2R:inst|Q[3] ; Y[2]            ; C            ; C           ; 20.000       ; -2.606     ; 5.362      ;
+; 12.074 ; Reg2R:inst|Q[5] ; Y[1]            ; C            ; C           ; 20.000       ; -2.606     ; 5.320      ;
+; 12.086 ; Reg2R:inst|Q[4] ; Y[0]            ; C            ; C           ; 20.000       ; -2.606     ; 5.308      ;
+; 12.189 ; Reg2R:inst|Q[7] ; Y[1]            ; C            ; C           ; 20.000       ; -2.606     ; 5.205      ;
+; 12.209 ; Reg2R:inst|Q[6] ; Y[2]            ; C            ; C           ; 20.000       ; -2.606     ; 5.185      ;
+; 12.215 ; Reg2R:inst|Q[5] ; Y[0]            ; C            ; C           ; 20.000       ; -2.606     ; 5.179      ;
+; 12.335 ; Reg2R:inst|Q[8] ; Y[0]            ; C            ; C           ; 20.000       ; -2.606     ; 5.059      ;
+; 12.379 ; Reg2R:inst|Q[3] ; Y[0]            ; C            ; C           ; 20.000       ; -2.606     ; 5.015      ;
+; 12.399 ; Reg2R:inst|Q[2] ; Y[0]            ; C            ; C           ; 20.000       ; -2.606     ; 4.995      ;
+; 12.528 ; Reg2R:inst|Q[5] ; Y[2]            ; C            ; C           ; 20.000       ; -2.606     ; 4.866      ;
+; 12.639 ; Reg2R:inst|Q[4] ; Y[2]            ; C            ; C           ; 20.000       ; -2.606     ; 4.755      ;
+; 12.712 ; Reg2R:inst|Q[2] ; Y[2]            ; C            ; C           ; 20.000       ; -2.606     ; 4.682      ;
+; 12.940 ; Reg2R:inst|Q[7] ; Y[2]            ; C            ; C           ; 20.000       ; -2.606     ; 4.454      ;
+; 13.041 ; Reg2R:inst|Q[0] ; Y[1]            ; C            ; C           ; 20.000       ; -2.606     ; 4.353      ;
+; 17.703 ; Reg2R:inst|Q[4] ; Reg2R:inst|Q[8] ; C            ; C           ; 20.000       ; 0.000      ; 2.335      ;
+; 17.987 ; Reg2R:inst|Q[3] ; Reg2R:inst|Q[8] ; C            ; C           ; 20.000       ; 0.000      ; 2.051      ;
+; 18.150 ; Reg2R:inst|Q[6] ; Reg2R:inst|Q[8] ; C            ; C           ; 20.000       ; 0.000      ; 1.888      ;
+; 18.207 ; Reg2R:inst|Q[8] ; Reg2R:inst|Q[8] ; C            ; C           ; 20.000       ; 0.000      ; 1.831      ;
+; 18.419 ; Reg2R:inst|Q[7] ; Reg2R:inst|Q[8] ; C            ; C           ; 20.000       ; 0.000      ; 1.619      ;
+; 18.469 ; Reg2R:inst|Q[5] ; Reg2R:inst|Q[8] ; C            ; C           ; 20.000       ; 0.000      ; 1.569      ;
+; 18.497 ; Reg2R:inst|Q[2] ; Reg2R:inst|Q[0] ; C            ; C           ; 20.000       ; 0.000      ; 1.541      ;
+; 18.501 ; Reg2R:inst|Q[5] ; Reg2R:inst|Q[3] ; C            ; C           ; 20.000       ; 0.000      ; 1.537      ;
+; 18.516 ; Reg2R:inst|Q[7] ; Reg2R:inst|Q[5] ; C            ; C           ; 20.000       ; 0.000      ; 1.522      ;
+; 18.653 ; Reg2R:inst|Q[2] ; Reg2R:inst|Q[8] ; C            ; C           ; 20.000       ; 0.000      ; 1.385      ;
+; 18.739 ; Reg2R:inst|Q[4] ; Reg2R:inst|Q[2] ; C            ; C           ; 20.000       ; 0.000      ; 1.299      ;
+; 18.769 ; Reg2R:inst|Q[0] ; Reg2R:inst|Q[8] ; C            ; C           ; 20.000       ; 0.000      ; 1.269      ;
+; 18.957 ; Reg2R:inst|Q[6] ; Reg2R:inst|Q[4] ; C            ; C           ; 20.000       ; 0.000      ; 1.081      ;
+; 18.966 ; Reg2R:inst|Q[0] ; Reg2R:inst|Q[7] ; C            ; C           ; 20.000       ; 0.000      ; 1.072      ;
+; 19.096 ; Reg2R:inst|Q[8] ; Reg2R:inst|Q[6] ; C            ; C           ; 20.000       ; 0.000      ; 0.942      ;
+; 19.105 ; Reg2R:inst|Q[1] ; Reg2R:inst|Q[8] ; C            ; C           ; 20.000       ; 0.000      ; 0.933      ;
+; 19.119 ; Reg2R:inst|Q[3] ; Reg2R:inst|Q[1] ; C            ; C           ; 20.000       ; 0.000      ; 0.919      ;
++--------+-----------------+-----------------+--------------+-------------+--------------+------------+------------+
+
+
++-----------------------------------------------------------------------------------------------------------------+
+; Slow Model Hold: 'C'                                                                                            ;
++-------+-----------------+-----------------+--------------+-------------+--------------+------------+------------+
+; Slack ; From Node       ; To Node         ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++-------+-----------------+-----------------+--------------+-------------+--------------+------------+------------+
+; 0.633 ; Reg2R:inst|Q[3] ; Reg2R:inst|Q[1] ; C            ; C           ; 0.000        ; 0.000      ; 0.919      ;
+; 0.647 ; Reg2R:inst|Q[1] ; Reg2R:inst|Q[8] ; C            ; C           ; 0.000        ; 0.000      ; 0.933      ;
+; 0.656 ; Reg2R:inst|Q[8] ; Reg2R:inst|Q[6] ; C            ; C           ; 0.000        ; 0.000      ; 0.942      ;
+; 0.786 ; Reg2R:inst|Q[0] ; Reg2R:inst|Q[7] ; C            ; C           ; 0.000        ; 0.000      ; 1.072      ;
+; 0.795 ; Reg2R:inst|Q[6] ; Reg2R:inst|Q[4] ; C            ; C           ; 0.000        ; 0.000      ; 1.081      ;
+; 0.983 ; Reg2R:inst|Q[0] ; Reg2R:inst|Q[8] ; C            ; C           ; 0.000        ; 0.000      ; 1.269      ;
+; 1.013 ; Reg2R:inst|Q[4] ; Reg2R:inst|Q[2] ; C            ; C           ; 0.000        ; 0.000      ; 1.299      ;
+; 1.099 ; Reg2R:inst|Q[2] ; Reg2R:inst|Q[8] ; C            ; C           ; 0.000        ; 0.000      ; 1.385      ;
+; 1.236 ; Reg2R:inst|Q[7] ; Reg2R:inst|Q[5] ; C            ; C           ; 0.000        ; 0.000      ; 1.522      ;
+; 1.251 ; Reg2R:inst|Q[5] ; Reg2R:inst|Q[3] ; C            ; C           ; 0.000        ; 0.000      ; 1.537      ;
+; 1.255 ; Reg2R:inst|Q[2] ; Reg2R:inst|Q[0] ; C            ; C           ; 0.000        ; 0.000      ; 1.541      ;
+; 1.283 ; Reg2R:inst|Q[5] ; Reg2R:inst|Q[8] ; C            ; C           ; 0.000        ; 0.000      ; 1.569      ;
+; 1.333 ; Reg2R:inst|Q[7] ; Reg2R:inst|Q[8] ; C            ; C           ; 0.000        ; 0.000      ; 1.619      ;
+; 1.545 ; Reg2R:inst|Q[8] ; Reg2R:inst|Q[8] ; C            ; C           ; 0.000        ; 0.000      ; 1.831      ;
+; 1.602 ; Reg2R:inst|Q[6] ; Reg2R:inst|Q[8] ; C            ; C           ; 0.000        ; 0.000      ; 1.888      ;
+; 1.765 ; Reg2R:inst|Q[3] ; Reg2R:inst|Q[8] ; C            ; C           ; 0.000        ; 0.000      ; 2.051      ;
+; 2.049 ; Reg2R:inst|Q[4] ; Reg2R:inst|Q[8] ; C            ; C           ; 0.000        ; 0.000      ; 2.335      ;
+; 6.959 ; Reg2R:inst|Q[0] ; Y[1]            ; C            ; C           ; 0.000        ; -2.606     ; 4.353      ;
+; 7.060 ; Reg2R:inst|Q[7] ; Y[2]            ; C            ; C           ; 0.000        ; -2.606     ; 4.454      ;
+; 7.288 ; Reg2R:inst|Q[2] ; Y[2]            ; C            ; C           ; 0.000        ; -2.606     ; 4.682      ;
+; 7.361 ; Reg2R:inst|Q[4] ; Y[2]            ; C            ; C           ; 0.000        ; -2.606     ; 4.755      ;
+; 7.472 ; Reg2R:inst|Q[5] ; Y[2]            ; C            ; C           ; 0.000        ; -2.606     ; 4.866      ;
+; 7.601 ; Reg2R:inst|Q[2] ; Y[0]            ; C            ; C           ; 0.000        ; -2.606     ; 4.995      ;
+; 7.621 ; Reg2R:inst|Q[3] ; Y[0]            ; C            ; C           ; 0.000        ; -2.606     ; 5.015      ;
+; 7.665 ; Reg2R:inst|Q[8] ; Y[0]            ; C            ; C           ; 0.000        ; -2.606     ; 5.059      ;
+; 7.785 ; Reg2R:inst|Q[5] ; Y[0]            ; C            ; C           ; 0.000        ; -2.606     ; 5.179      ;
+; 7.791 ; Reg2R:inst|Q[6] ; Y[2]            ; C            ; C           ; 0.000        ; -2.606     ; 5.185      ;
+; 7.811 ; Reg2R:inst|Q[7] ; Y[1]            ; C            ; C           ; 0.000        ; -2.606     ; 5.205      ;
+; 7.914 ; Reg2R:inst|Q[4] ; Y[0]            ; C            ; C           ; 0.000        ; -2.606     ; 5.308      ;
+; 7.926 ; Reg2R:inst|Q[5] ; Y[1]            ; C            ; C           ; 0.000        ; -2.606     ; 5.320      ;
+; 7.968 ; Reg2R:inst|Q[3] ; Y[2]            ; C            ; C           ; 0.000        ; -2.606     ; 5.362      ;
+; 8.023 ; Reg2R:inst|Q[8] ; Y[1]            ; C            ; C           ; 0.000        ; -2.606     ; 5.417      ;
+; 8.104 ; Reg2R:inst|Q[6] ; Y[0]            ; C            ; C           ; 0.000        ; -2.606     ; 5.498      ;
+; 8.133 ; Reg2R:inst|Q[1] ; Y[1]            ; C            ; C           ; 0.000        ; -2.606     ; 5.527      ;
+; 8.177 ; Reg2R:inst|Q[8] ; Y[2]            ; C            ; C           ; 0.000        ; -2.606     ; 5.571      ;
+; 8.243 ; Reg2R:inst|Q[3] ; Y[1]            ; C            ; C           ; 0.000        ; -2.606     ; 5.637      ;
+; 8.337 ; Reg2R:inst|Q[7] ; Y[0]            ; C            ; C           ; 0.000        ; -2.606     ; 5.731      ;
+; 8.385 ; Reg2R:inst|Q[0] ; Y[0]            ; C            ; C           ; 0.000        ; -2.606     ; 5.779      ;
+; 8.421 ; Reg2R:inst|Q[1] ; Y[0]            ; C            ; C           ; 0.000        ; -2.606     ; 5.815      ;
+; 8.464 ; Reg2R:inst|Q[0] ; Y[2]            ; C            ; C           ; 0.000        ; -2.606     ; 5.858      ;
+; 8.473 ; Reg2R:inst|Q[1] ; Y[2]            ; C            ; C           ; 0.000        ; -2.606     ; 5.867      ;
+; 8.518 ; Reg2R:inst|Q[6] ; Y[1]            ; C            ; C           ; 0.000        ; -2.606     ; 5.912      ;
+; 8.527 ; Reg2R:inst|Q[4] ; Y[1]            ; C            ; C           ; 0.000        ; -2.606     ; 5.921      ;
+; 8.670 ; Reg2R:inst|Q[2] ; Y[1]            ; C            ; C           ; 0.000        ; -2.606     ; 6.064      ;
++-------+-----------------+-----------------+--------------+-------------+--------------+------------+------------+
+
+
++--------------------------------------------------------------------------------------------------+
+; Slow Model Minimum Pulse Width: 'C'                                                              ;
++--------+--------------+----------------+------------------+-------+------------+-----------------+
+; Slack  ; Actual Width ; Required Width ; Type             ; Clock ; Clock Edge ; Target          ;
++--------+--------------+----------------+------------------+-------+------------+-----------------+
+; 8.889  ; 10.000       ; 1.111          ; High Pulse Width ; C     ; Rise       ; Reg2R:inst|Q[0] ;
+; 8.889  ; 10.000       ; 1.111          ; Low Pulse Width  ; C     ; Rise       ; Reg2R:inst|Q[0] ;
+; 8.889  ; 10.000       ; 1.111          ; High Pulse Width ; C     ; Rise       ; Reg2R:inst|Q[1] ;
+; 8.889  ; 10.000       ; 1.111          ; Low Pulse Width  ; C     ; Rise       ; Reg2R:inst|Q[1] ;
+; 8.889  ; 10.000       ; 1.111          ; High Pulse Width ; C     ; Rise       ; Reg2R:inst|Q[2] ;
+; 8.889  ; 10.000       ; 1.111          ; Low Pulse Width  ; C     ; Rise       ; Reg2R:inst|Q[2] ;
+; 8.889  ; 10.000       ; 1.111          ; High Pulse Width ; C     ; Rise       ; Reg2R:inst|Q[3] ;
+; 8.889  ; 10.000       ; 1.111          ; Low Pulse Width  ; C     ; Rise       ; Reg2R:inst|Q[3] ;
+; 8.889  ; 10.000       ; 1.111          ; High Pulse Width ; C     ; Rise       ; Reg2R:inst|Q[4] ;
+; 8.889  ; 10.000       ; 1.111          ; Low Pulse Width  ; C     ; Rise       ; Reg2R:inst|Q[4] ;
+; 8.889  ; 10.000       ; 1.111          ; High Pulse Width ; C     ; Rise       ; Reg2R:inst|Q[5] ;
+; 8.889  ; 10.000       ; 1.111          ; Low Pulse Width  ; C     ; Rise       ; Reg2R:inst|Q[5] ;
+; 8.889  ; 10.000       ; 1.111          ; High Pulse Width ; C     ; Rise       ; Reg2R:inst|Q[6] ;
+; 8.889  ; 10.000       ; 1.111          ; Low Pulse Width  ; C     ; Rise       ; Reg2R:inst|Q[6] ;
+; 8.889  ; 10.000       ; 1.111          ; High Pulse Width ; C     ; Rise       ; Reg2R:inst|Q[7] ;
+; 8.889  ; 10.000       ; 1.111          ; Low Pulse Width  ; C     ; Rise       ; Reg2R:inst|Q[7] ;
+; 8.889  ; 10.000       ; 1.111          ; High Pulse Width ; C     ; Rise       ; Reg2R:inst|Q[8] ;
+; 8.889  ; 10.000       ; 1.111          ; Low Pulse Width  ; C     ; Rise       ; Reg2R:inst|Q[8] ;
+; 10.000 ; 10.000       ; 0.000          ; High Pulse Width ; C     ; Rise       ; C|combout       ;
+; 10.000 ; 10.000       ; 0.000          ; Low Pulse Width  ; C     ; Rise       ; C|combout       ;
+; 10.000 ; 10.000       ; 0.000          ; High Pulse Width ; C     ; Rise       ; inst|Q[0]|clk   ;
+; 10.000 ; 10.000       ; 0.000          ; Low Pulse Width  ; C     ; Rise       ; inst|Q[0]|clk   ;
+; 10.000 ; 10.000       ; 0.000          ; High Pulse Width ; C     ; Rise       ; inst|Q[1]|clk   ;
+; 10.000 ; 10.000       ; 0.000          ; Low Pulse Width  ; C     ; Rise       ; inst|Q[1]|clk   ;
+; 10.000 ; 10.000       ; 0.000          ; High Pulse Width ; C     ; Rise       ; inst|Q[2]|clk   ;
+; 10.000 ; 10.000       ; 0.000          ; Low Pulse Width  ; C     ; Rise       ; inst|Q[2]|clk   ;
+; 10.000 ; 10.000       ; 0.000          ; High Pulse Width ; C     ; Rise       ; inst|Q[3]|clk   ;
+; 10.000 ; 10.000       ; 0.000          ; Low Pulse Width  ; C     ; Rise       ; inst|Q[3]|clk   ;
+; 10.000 ; 10.000       ; 0.000          ; High Pulse Width ; C     ; Rise       ; inst|Q[4]|clk   ;
+; 10.000 ; 10.000       ; 0.000          ; Low Pulse Width  ; C     ; Rise       ; inst|Q[4]|clk   ;
+; 10.000 ; 10.000       ; 0.000          ; High Pulse Width ; C     ; Rise       ; inst|Q[5]|clk   ;
+; 10.000 ; 10.000       ; 0.000          ; Low Pulse Width  ; C     ; Rise       ; inst|Q[5]|clk   ;
+; 10.000 ; 10.000       ; 0.000          ; High Pulse Width ; C     ; Rise       ; inst|Q[6]|clk   ;
+; 10.000 ; 10.000       ; 0.000          ; Low Pulse Width  ; C     ; Rise       ; inst|Q[6]|clk   ;
+; 10.000 ; 10.000       ; 0.000          ; High Pulse Width ; C     ; Rise       ; inst|Q[7]|clk   ;
+; 10.000 ; 10.000       ; 0.000          ; Low Pulse Width  ; C     ; Rise       ; inst|Q[7]|clk   ;
+; 10.000 ; 10.000       ; 0.000          ; High Pulse Width ; C     ; Rise       ; inst|Q[8]|clk   ;
+; 10.000 ; 10.000       ; 0.000          ; Low Pulse Width  ; C     ; Rise       ; inst|Q[8]|clk   ;
+; 17.531 ; 20.000       ; 2.469          ; Port Rate        ; C     ; Rise       ; C               ;
++--------+--------------+----------------+------------------+-------+------------+-----------------+
+
+
++-----------------------------------------------------------------------+
+; Clock to Output Times                                                 ;
++-----------+------------+-------+-------+------------+-----------------+
+; Data Port ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference ;
++-----------+------------+-------+-------+------------+-----------------+
+; Y[*]      ; C          ; 8.670 ; 8.670 ; Rise       ; C               ;
+;  Y[0]     ; C          ; 8.421 ; 8.421 ; Rise       ; C               ;
+;  Y[1]     ; C          ; 8.670 ; 8.670 ; Rise       ; C               ;
+;  Y[2]     ; C          ; 8.473 ; 8.473 ; Rise       ; C               ;
++-----------+------------+-------+-------+------------+-----------------+
+
+
++-----------------------------------------------------------------------+
+; Minimum Clock to Output Times                                         ;
++-----------+------------+-------+-------+------------+-----------------+
+; Data Port ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference ;
++-----------+------------+-------+-------+------------+-----------------+
+; Y[*]      ; C          ; 6.959 ; 6.959 ; Rise       ; C               ;
+;  Y[0]     ; C          ; 7.601 ; 7.601 ; Rise       ; C               ;
+;  Y[1]     ; C          ; 6.959 ; 6.959 ; Rise       ; C               ;
+;  Y[2]     ; C          ; 7.060 ; 7.060 ; Rise       ; C               ;
++-----------+------------+-------+-------+------------+-----------------+
+
+
++--------------------------------+
+; Fast Model Setup Summary       ;
++-------+--------+---------------+
+; Clock ; Slack  ; End Point TNS ;
++-------+--------+---------------+
+; C     ; 16.056 ; 0.000         ;
++-------+--------+---------------+
+
+
++-------------------------------+
+; Fast Model Hold Summary       ;
++-------+-------+---------------+
+; Clock ; Slack ; End Point TNS ;
++-------+-------+---------------+
+; C     ; 0.245 ; 0.000         ;
++-------+-------+---------------+
+
+
+-------------------------------
+; Fast Model Recovery Summary ;
+-------------------------------
+No paths to report.
+
+
+------------------------------
+; Fast Model Removal Summary ;
+------------------------------
+No paths to report.
+
+
++----------------------------------------+
+; Fast Model Minimum Pulse Width Summary ;
++-------+-------+------------------------+
+; Clock ; Slack ; End Point TNS          ;
++-------+-------+------------------------+
+; C     ; 9.000 ; 0.000                  ;
++-------+-------+------------------------+
+
+
++------------------------------------------------------------------------------------------------------------------+
+; Fast Model Setup: 'C'                                                                                            ;
++--------+-----------------+-----------------+--------------+-------------+--------------+------------+------------+
+; Slack  ; From Node       ; To Node         ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++--------+-----------------+-----------------+--------------+-------------+--------------+------------+------------+
+; 16.056 ; Reg2R:inst|Q[4] ; Y[1]            ; C            ; C           ; 20.000       ; -1.286     ; 2.658      ;
+; 16.057 ; Reg2R:inst|Q[2] ; Y[1]            ; C            ; C           ; 20.000       ; -1.286     ; 2.657      ;
+; 16.067 ; Reg2R:inst|Q[1] ; Y[2]            ; C            ; C           ; 20.000       ; -1.286     ; 2.647      ;
+; 16.084 ; Reg2R:inst|Q[0] ; Y[2]            ; C            ; C           ; 20.000       ; -1.286     ; 2.630      ;
+; 16.108 ; Reg2R:inst|Q[6] ; Y[1]            ; C            ; C           ; 20.000       ; -1.286     ; 2.606      ;
+; 16.120 ; Reg2R:inst|Q[1] ; Y[0]            ; C            ; C           ; 20.000       ; -1.286     ; 2.594      ;
+; 16.137 ; Reg2R:inst|Q[0] ; Y[0]            ; C            ; C           ; 20.000       ; -1.286     ; 2.577      ;
+; 16.153 ; Reg2R:inst|Q[3] ; Y[1]            ; C            ; C           ; 20.000       ; -1.286     ; 2.561      ;
+; 16.178 ; Reg2R:inst|Q[7] ; Y[0]            ; C            ; C           ; 20.000       ; -1.286     ; 2.536      ;
+; 16.194 ; Reg2R:inst|Q[6] ; Y[0]            ; C            ; C           ; 20.000       ; -1.286     ; 2.520      ;
+; 16.196 ; Reg2R:inst|Q[8] ; Y[2]            ; C            ; C           ; 20.000       ; -1.286     ; 2.518      ;
+; 16.237 ; Reg2R:inst|Q[1] ; Y[1]            ; C            ; C           ; 20.000       ; -1.286     ; 2.477      ;
+; 16.238 ; Reg2R:inst|Q[3] ; Y[2]            ; C            ; C           ; 20.000       ; -1.286     ; 2.476      ;
+; 16.257 ; Reg2R:inst|Q[8] ; Y[1]            ; C            ; C           ; 20.000       ; -1.286     ; 2.457      ;
+; 16.281 ; Reg2R:inst|Q[5] ; Y[1]            ; C            ; C           ; 20.000       ; -1.286     ; 2.433      ;
+; 16.292 ; Reg2R:inst|Q[6] ; Y[2]            ; C            ; C           ; 20.000       ; -1.286     ; 2.422      ;
+; 16.293 ; Reg2R:inst|Q[4] ; Y[0]            ; C            ; C           ; 20.000       ; -1.286     ; 2.421      ;
+; 16.302 ; Reg2R:inst|Q[7] ; Y[1]            ; C            ; C           ; 20.000       ; -1.286     ; 2.412      ;
+; 16.345 ; Reg2R:inst|Q[5] ; Y[0]            ; C            ; C           ; 20.000       ; -1.286     ; 2.369      ;
+; 16.373 ; Reg2R:inst|Q[2] ; Y[0]            ; C            ; C           ; 20.000       ; -1.286     ; 2.341      ;
+; 16.391 ; Reg2R:inst|Q[3] ; Y[0]            ; C            ; C           ; 20.000       ; -1.286     ; 2.323      ;
+; 16.403 ; Reg2R:inst|Q[8] ; Y[0]            ; C            ; C           ; 20.000       ; -1.286     ; 2.311      ;
+; 16.443 ; Reg2R:inst|Q[5] ; Y[2]            ; C            ; C           ; 20.000       ; -1.286     ; 2.271      ;
+; 16.471 ; Reg2R:inst|Q[2] ; Y[2]            ; C            ; C           ; 20.000       ; -1.286     ; 2.243      ;
+; 16.478 ; Reg2R:inst|Q[4] ; Y[2]            ; C            ; C           ; 20.000       ; -1.286     ; 2.236      ;
+; 16.617 ; Reg2R:inst|Q[7] ; Y[2]            ; C            ; C           ; 20.000       ; -1.286     ; 2.097      ;
+; 16.621 ; Reg2R:inst|Q[0] ; Y[1]            ; C            ; C           ; 20.000       ; -1.286     ; 2.093      ;
+; 19.100 ; Reg2R:inst|Q[4] ; Reg2R:inst|Q[8] ; C            ; C           ; 20.000       ; 0.000      ; 0.932      ;
+; 19.197 ; Reg2R:inst|Q[3] ; Reg2R:inst|Q[8] ; C            ; C           ; 20.000       ; 0.000      ; 0.835      ;
+; 19.248 ; Reg2R:inst|Q[6] ; Reg2R:inst|Q[8] ; C            ; C           ; 20.000       ; 0.000      ; 0.784      ;
+; 19.301 ; Reg2R:inst|Q[8] ; Reg2R:inst|Q[8] ; C            ; C           ; 20.000       ; 0.000      ; 0.731      ;
+; 19.346 ; Reg2R:inst|Q[7] ; Reg2R:inst|Q[8] ; C            ; C           ; 20.000       ; 0.000      ; 0.686      ;
+; 19.377 ; Reg2R:inst|Q[2] ; Reg2R:inst|Q[0] ; C            ; C           ; 20.000       ; 0.000      ; 0.655      ;
+; 19.384 ; Reg2R:inst|Q[5] ; Reg2R:inst|Q[3] ; C            ; C           ; 20.000       ; 0.000      ; 0.648      ;
+; 19.387 ; Reg2R:inst|Q[7] ; Reg2R:inst|Q[5] ; C            ; C           ; 20.000       ; 0.000      ; 0.645      ;
+; 19.399 ; Reg2R:inst|Q[5] ; Reg2R:inst|Q[8] ; C            ; C           ; 20.000       ; 0.000      ; 0.633      ;
+; 19.427 ; Reg2R:inst|Q[2] ; Reg2R:inst|Q[8] ; C            ; C           ; 20.000       ; 0.000      ; 0.605      ;
+; 19.461 ; Reg2R:inst|Q[4] ; Reg2R:inst|Q[2] ; C            ; C           ; 20.000       ; 0.000      ; 0.571      ;
+; 19.508 ; Reg2R:inst|Q[0] ; Reg2R:inst|Q[8] ; C            ; C           ; 20.000       ; 0.000      ; 0.524      ;
+; 19.538 ; Reg2R:inst|Q[6] ; Reg2R:inst|Q[4] ; C            ; C           ; 20.000       ; 0.000      ; 0.494      ;
+; 19.541 ; Reg2R:inst|Q[0] ; Reg2R:inst|Q[7] ; C            ; C           ; 20.000       ; 0.000      ; 0.491      ;
+; 19.600 ; Reg2R:inst|Q[8] ; Reg2R:inst|Q[6] ; C            ; C           ; 20.000       ; 0.000      ; 0.432      ;
+; 19.624 ; Reg2R:inst|Q[1] ; Reg2R:inst|Q[8] ; C            ; C           ; 20.000       ; 0.000      ; 0.408      ;
+; 19.635 ; Reg2R:inst|Q[3] ; Reg2R:inst|Q[1] ; C            ; C           ; 20.000       ; 0.000      ; 0.397      ;
++--------+-----------------+-----------------+--------------+-------------+--------------+------------+------------+
+
+
++-----------------------------------------------------------------------------------------------------------------+
+; Fast Model Hold: 'C'                                                                                            ;
++-------+-----------------+-----------------+--------------+-------------+--------------+------------+------------+
+; Slack ; From Node       ; To Node         ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++-------+-----------------+-----------------+--------------+-------------+--------------+------------+------------+
+; 0.245 ; Reg2R:inst|Q[3] ; Reg2R:inst|Q[1] ; C            ; C           ; 0.000        ; 0.000      ; 0.397      ;
+; 0.256 ; Reg2R:inst|Q[1] ; Reg2R:inst|Q[8] ; C            ; C           ; 0.000        ; 0.000      ; 0.408      ;
+; 0.280 ; Reg2R:inst|Q[8] ; Reg2R:inst|Q[6] ; C            ; C           ; 0.000        ; 0.000      ; 0.432      ;
+; 0.339 ; Reg2R:inst|Q[0] ; Reg2R:inst|Q[7] ; C            ; C           ; 0.000        ; 0.000      ; 0.491      ;
+; 0.342 ; Reg2R:inst|Q[6] ; Reg2R:inst|Q[4] ; C            ; C           ; 0.000        ; 0.000      ; 0.494      ;
+; 0.372 ; Reg2R:inst|Q[0] ; Reg2R:inst|Q[8] ; C            ; C           ; 0.000        ; 0.000      ; 0.524      ;
+; 0.419 ; Reg2R:inst|Q[4] ; Reg2R:inst|Q[2] ; C            ; C           ; 0.000        ; 0.000      ; 0.571      ;
+; 0.453 ; Reg2R:inst|Q[2] ; Reg2R:inst|Q[8] ; C            ; C           ; 0.000        ; 0.000      ; 0.605      ;
+; 0.481 ; Reg2R:inst|Q[5] ; Reg2R:inst|Q[8] ; C            ; C           ; 0.000        ; 0.000      ; 0.633      ;
+; 0.493 ; Reg2R:inst|Q[7] ; Reg2R:inst|Q[5] ; C            ; C           ; 0.000        ; 0.000      ; 0.645      ;
+; 0.496 ; Reg2R:inst|Q[5] ; Reg2R:inst|Q[3] ; C            ; C           ; 0.000        ; 0.000      ; 0.648      ;
+; 0.503 ; Reg2R:inst|Q[2] ; Reg2R:inst|Q[0] ; C            ; C           ; 0.000        ; 0.000      ; 0.655      ;
+; 0.534 ; Reg2R:inst|Q[7] ; Reg2R:inst|Q[8] ; C            ; C           ; 0.000        ; 0.000      ; 0.686      ;
+; 0.579 ; Reg2R:inst|Q[8] ; Reg2R:inst|Q[8] ; C            ; C           ; 0.000        ; 0.000      ; 0.731      ;
+; 0.632 ; Reg2R:inst|Q[6] ; Reg2R:inst|Q[8] ; C            ; C           ; 0.000        ; 0.000      ; 0.784      ;
+; 0.683 ; Reg2R:inst|Q[3] ; Reg2R:inst|Q[8] ; C            ; C           ; 0.000        ; 0.000      ; 0.835      ;
+; 0.780 ; Reg2R:inst|Q[4] ; Reg2R:inst|Q[8] ; C            ; C           ; 0.000        ; 0.000      ; 0.932      ;
+; 3.379 ; Reg2R:inst|Q[0] ; Y[1]            ; C            ; C           ; 0.000        ; -1.286     ; 2.093      ;
+; 3.383 ; Reg2R:inst|Q[7] ; Y[2]            ; C            ; C           ; 0.000        ; -1.286     ; 2.097      ;
+; 3.522 ; Reg2R:inst|Q[4] ; Y[2]            ; C            ; C           ; 0.000        ; -1.286     ; 2.236      ;
+; 3.529 ; Reg2R:inst|Q[2] ; Y[2]            ; C            ; C           ; 0.000        ; -1.286     ; 2.243      ;
+; 3.557 ; Reg2R:inst|Q[5] ; Y[2]            ; C            ; C           ; 0.000        ; -1.286     ; 2.271      ;
+; 3.597 ; Reg2R:inst|Q[8] ; Y[0]            ; C            ; C           ; 0.000        ; -1.286     ; 2.311      ;
+; 3.609 ; Reg2R:inst|Q[3] ; Y[0]            ; C            ; C           ; 0.000        ; -1.286     ; 2.323      ;
+; 3.627 ; Reg2R:inst|Q[2] ; Y[0]            ; C            ; C           ; 0.000        ; -1.286     ; 2.341      ;
+; 3.655 ; Reg2R:inst|Q[5] ; Y[0]            ; C            ; C           ; 0.000        ; -1.286     ; 2.369      ;
+; 3.698 ; Reg2R:inst|Q[7] ; Y[1]            ; C            ; C           ; 0.000        ; -1.286     ; 2.412      ;
+; 3.707 ; Reg2R:inst|Q[4] ; Y[0]            ; C            ; C           ; 0.000        ; -1.286     ; 2.421      ;
+; 3.708 ; Reg2R:inst|Q[6] ; Y[2]            ; C            ; C           ; 0.000        ; -1.286     ; 2.422      ;
+; 3.719 ; Reg2R:inst|Q[5] ; Y[1]            ; C            ; C           ; 0.000        ; -1.286     ; 2.433      ;
+; 3.743 ; Reg2R:inst|Q[8] ; Y[1]            ; C            ; C           ; 0.000        ; -1.286     ; 2.457      ;
+; 3.762 ; Reg2R:inst|Q[3] ; Y[2]            ; C            ; C           ; 0.000        ; -1.286     ; 2.476      ;
+; 3.763 ; Reg2R:inst|Q[1] ; Y[1]            ; C            ; C           ; 0.000        ; -1.286     ; 2.477      ;
+; 3.804 ; Reg2R:inst|Q[8] ; Y[2]            ; C            ; C           ; 0.000        ; -1.286     ; 2.518      ;
+; 3.806 ; Reg2R:inst|Q[6] ; Y[0]            ; C            ; C           ; 0.000        ; -1.286     ; 2.520      ;
+; 3.822 ; Reg2R:inst|Q[7] ; Y[0]            ; C            ; C           ; 0.000        ; -1.286     ; 2.536      ;
+; 3.847 ; Reg2R:inst|Q[3] ; Y[1]            ; C            ; C           ; 0.000        ; -1.286     ; 2.561      ;
+; 3.863 ; Reg2R:inst|Q[0] ; Y[0]            ; C            ; C           ; 0.000        ; -1.286     ; 2.577      ;
+; 3.880 ; Reg2R:inst|Q[1] ; Y[0]            ; C            ; C           ; 0.000        ; -1.286     ; 2.594      ;
+; 3.892 ; Reg2R:inst|Q[6] ; Y[1]            ; C            ; C           ; 0.000        ; -1.286     ; 2.606      ;
+; 3.916 ; Reg2R:inst|Q[0] ; Y[2]            ; C            ; C           ; 0.000        ; -1.286     ; 2.630      ;
+; 3.933 ; Reg2R:inst|Q[1] ; Y[2]            ; C            ; C           ; 0.000        ; -1.286     ; 2.647      ;
+; 3.943 ; Reg2R:inst|Q[2] ; Y[1]            ; C            ; C           ; 0.000        ; -1.286     ; 2.657      ;
+; 3.944 ; Reg2R:inst|Q[4] ; Y[1]            ; C            ; C           ; 0.000        ; -1.286     ; 2.658      ;
++-------+-----------------+-----------------+--------------+-------------+--------------+------------+------------+
+
+
++--------------------------------------------------------------------------------------------------+
+; Fast Model Minimum Pulse Width: 'C'                                                              ;
++--------+--------------+----------------+------------------+-------+------------+-----------------+
+; Slack  ; Actual Width ; Required Width ; Type             ; Clock ; Clock Edge ; Target          ;
++--------+--------------+----------------+------------------+-------+------------+-----------------+
+; 9.000  ; 10.000       ; 1.000          ; High Pulse Width ; C     ; Rise       ; Reg2R:inst|Q[0] ;
+; 9.000  ; 10.000       ; 1.000          ; Low Pulse Width  ; C     ; Rise       ; Reg2R:inst|Q[0] ;
+; 9.000  ; 10.000       ; 1.000          ; High Pulse Width ; C     ; Rise       ; Reg2R:inst|Q[1] ;
+; 9.000  ; 10.000       ; 1.000          ; Low Pulse Width  ; C     ; Rise       ; Reg2R:inst|Q[1] ;
+; 9.000  ; 10.000       ; 1.000          ; High Pulse Width ; C     ; Rise       ; Reg2R:inst|Q[2] ;
+; 9.000  ; 10.000       ; 1.000          ; Low Pulse Width  ; C     ; Rise       ; Reg2R:inst|Q[2] ;
+; 9.000  ; 10.000       ; 1.000          ; High Pulse Width ; C     ; Rise       ; Reg2R:inst|Q[3] ;
+; 9.000  ; 10.000       ; 1.000          ; Low Pulse Width  ; C     ; Rise       ; Reg2R:inst|Q[3] ;
+; 9.000  ; 10.000       ; 1.000          ; High Pulse Width ; C     ; Rise       ; Reg2R:inst|Q[4] ;
+; 9.000  ; 10.000       ; 1.000          ; Low Pulse Width  ; C     ; Rise       ; Reg2R:inst|Q[4] ;
+; 9.000  ; 10.000       ; 1.000          ; High Pulse Width ; C     ; Rise       ; Reg2R:inst|Q[5] ;
+; 9.000  ; 10.000       ; 1.000          ; Low Pulse Width  ; C     ; Rise       ; Reg2R:inst|Q[5] ;
+; 9.000  ; 10.000       ; 1.000          ; High Pulse Width ; C     ; Rise       ; Reg2R:inst|Q[6] ;
+; 9.000  ; 10.000       ; 1.000          ; Low Pulse Width  ; C     ; Rise       ; Reg2R:inst|Q[6] ;
+; 9.000  ; 10.000       ; 1.000          ; High Pulse Width ; C     ; Rise       ; Reg2R:inst|Q[7] ;
+; 9.000  ; 10.000       ; 1.000          ; Low Pulse Width  ; C     ; Rise       ; Reg2R:inst|Q[7] ;
+; 9.000  ; 10.000       ; 1.000          ; High Pulse Width ; C     ; Rise       ; Reg2R:inst|Q[8] ;
+; 9.000  ; 10.000       ; 1.000          ; Low Pulse Width  ; C     ; Rise       ; Reg2R:inst|Q[8] ;
+; 10.000 ; 10.000       ; 0.000          ; High Pulse Width ; C     ; Rise       ; C|combout       ;
+; 10.000 ; 10.000       ; 0.000          ; Low Pulse Width  ; C     ; Rise       ; C|combout       ;
+; 10.000 ; 10.000       ; 0.000          ; High Pulse Width ; C     ; Rise       ; inst|Q[0]|clk   ;
+; 10.000 ; 10.000       ; 0.000          ; Low Pulse Width  ; C     ; Rise       ; inst|Q[0]|clk   ;
+; 10.000 ; 10.000       ; 0.000          ; High Pulse Width ; C     ; Rise       ; inst|Q[1]|clk   ;
+; 10.000 ; 10.000       ; 0.000          ; Low Pulse Width  ; C     ; Rise       ; inst|Q[1]|clk   ;
+; 10.000 ; 10.000       ; 0.000          ; High Pulse Width ; C     ; Rise       ; inst|Q[2]|clk   ;
+; 10.000 ; 10.000       ; 0.000          ; Low Pulse Width  ; C     ; Rise       ; inst|Q[2]|clk   ;
+; 10.000 ; 10.000       ; 0.000          ; High Pulse Width ; C     ; Rise       ; inst|Q[3]|clk   ;
+; 10.000 ; 10.000       ; 0.000          ; Low Pulse Width  ; C     ; Rise       ; inst|Q[3]|clk   ;
+; 10.000 ; 10.000       ; 0.000          ; High Pulse Width ; C     ; Rise       ; inst|Q[4]|clk   ;
+; 10.000 ; 10.000       ; 0.000          ; Low Pulse Width  ; C     ; Rise       ; inst|Q[4]|clk   ;
+; 10.000 ; 10.000       ; 0.000          ; High Pulse Width ; C     ; Rise       ; inst|Q[5]|clk   ;
+; 10.000 ; 10.000       ; 0.000          ; Low Pulse Width  ; C     ; Rise       ; inst|Q[5]|clk   ;
+; 10.000 ; 10.000       ; 0.000          ; High Pulse Width ; C     ; Rise       ; inst|Q[6]|clk   ;
+; 10.000 ; 10.000       ; 0.000          ; Low Pulse Width  ; C     ; Rise       ; inst|Q[6]|clk   ;
+; 10.000 ; 10.000       ; 0.000          ; High Pulse Width ; C     ; Rise       ; inst|Q[7]|clk   ;
+; 10.000 ; 10.000       ; 0.000          ; Low Pulse Width  ; C     ; Rise       ; inst|Q[7]|clk   ;
+; 10.000 ; 10.000       ; 0.000          ; High Pulse Width ; C     ; Rise       ; inst|Q[8]|clk   ;
+; 10.000 ; 10.000       ; 0.000          ; Low Pulse Width  ; C     ; Rise       ; inst|Q[8]|clk   ;
+; 17.778 ; 20.000       ; 2.222          ; Port Rate        ; C     ; Rise       ; C               ;
++--------+--------------+----------------+------------------+-------+------------+-----------------+
+
+
++-----------------------------------------------------------------------+
+; Clock to Output Times                                                 ;
++-----------+------------+-------+-------+------------+-----------------+
+; Data Port ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference ;
++-----------+------------+-------+-------+------------+-----------------+
+; Y[*]      ; C          ; 3.944 ; 3.944 ; Rise       ; C               ;
+;  Y[0]     ; C          ; 3.880 ; 3.880 ; Rise       ; C               ;
+;  Y[1]     ; C          ; 3.944 ; 3.944 ; Rise       ; C               ;
+;  Y[2]     ; C          ; 3.933 ; 3.933 ; Rise       ; C               ;
++-----------+------------+-------+-------+------------+-----------------+
+
+
++-----------------------------------------------------------------------+
+; Minimum Clock to Output Times                                         ;
++-----------+------------+-------+-------+------------+-----------------+
+; Data Port ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference ;
++-----------+------------+-------+-------+------------+-----------------+
+; Y[*]      ; C          ; 3.379 ; 3.379 ; Rise       ; C               ;
+;  Y[0]     ; C          ; 3.597 ; 3.597 ; Rise       ; C               ;
+;  Y[1]     ; C          ; 3.379 ; 3.379 ; Rise       ; C               ;
+;  Y[2]     ; C          ; 3.383 ; 3.383 ; Rise       ; C               ;
++-----------+------------+-------+-------+------------+-----------------+
+
+
++------------------------------------------------------------------------------+
+; Multicorner Timing Analysis Summary                                          ;
++------------------+--------+-------+----------+---------+---------------------+
+; Clock            ; Setup  ; Hold  ; Recovery ; Removal ; Minimum Pulse Width ;
++------------------+--------+-------+----------+---------+---------------------+
+; Worst-case Slack ; 11.330 ; 0.245 ; N/A      ; N/A     ; 8.889               ;
+;  C               ; 11.330 ; 0.245 ; N/A      ; N/A     ; 8.889               ;
+; Design-wide TNS  ; 0.0    ; 0.0   ; 0.0      ; 0.0     ; 0.0                 ;
+;  C               ; 0.000  ; 0.000 ; N/A      ; N/A     ; 0.000               ;
++------------------+--------+-------+----------+---------+---------------------+
+
+
++-----------------------------------------------------------------------+
+; Clock to Output Times                                                 ;
++-----------+------------+-------+-------+------------+-----------------+
+; Data Port ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference ;
++-----------+------------+-------+-------+------------+-----------------+
+; Y[*]      ; C          ; 8.670 ; 8.670 ; Rise       ; C               ;
+;  Y[0]     ; C          ; 8.421 ; 8.421 ; Rise       ; C               ;
+;  Y[1]     ; C          ; 8.670 ; 8.670 ; Rise       ; C               ;
+;  Y[2]     ; C          ; 8.473 ; 8.473 ; Rise       ; C               ;
++-----------+------------+-------+-------+------------+-----------------+
+
+
++-----------------------------------------------------------------------+
+; Minimum Clock to Output Times                                         ;
++-----------+------------+-------+-------+------------+-----------------+
+; Data Port ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference ;
++-----------+------------+-------+-------+------------+-----------------+
+; Y[*]      ; C          ; 3.379 ; 3.379 ; Rise       ; C               ;
+;  Y[0]     ; C          ; 3.597 ; 3.597 ; Rise       ; C               ;
+;  Y[1]     ; C          ; 3.379 ; 3.379 ; Rise       ; C               ;
+;  Y[2]     ; C          ; 3.383 ; 3.383 ; Rise       ; C               ;
++-----------+------------+-------+-------+------------+-----------------+
+
+
++-------------------------------------------------------------------+
+; Setup Transfers                                                   ;
++------------+----------+----------+----------+----------+----------+
+; From Clock ; To Clock ; RR Paths ; FR Paths ; RF Paths ; FF Paths ;
++------------+----------+----------+----------+----------+----------+
+; C          ; C        ; 44       ; 0        ; 0        ; 0        ;
++------------+----------+----------+----------+----------+----------+
+Entries labeled "false path" only account for clock-to-clock false paths and not path-based false paths. As a result, actual path counts may be lower than reported.
+
+
++-------------------------------------------------------------------+
+; Hold Transfers                                                    ;
++------------+----------+----------+----------+----------+----------+
+; From Clock ; To Clock ; RR Paths ; FR Paths ; RF Paths ; FF Paths ;
++------------+----------+----------+----------+----------+----------+
+; C          ; C        ; 44       ; 0        ; 0        ; 0        ;
++------------+----------+----------+----------+----------+----------+
+Entries labeled "false path" only account for clock-to-clock false paths and not path-based false paths. As a result, actual path counts may be lower than reported.
+
+
+---------------
+; Report TCCS ;
+---------------
+No dedicated SERDES Transmitter circuitry present in device or used in design
+
+
+---------------
+; Report RSKM ;
+---------------
+No dedicated SERDES Receiver circuitry present in device or used in design
+
+
++------------------------------------------------+
+; Unconstrained Paths                            ;
++---------------------------------+-------+------+
+; Property                        ; Setup ; Hold ;
++---------------------------------+-------+------+
+; Illegal Clocks                  ; 0     ; 0    ;
+; Unconstrained Clocks            ; 0     ; 0    ;
+; Unconstrained Input Ports       ; 0     ; 0    ;
+; Unconstrained Input Port Paths  ; 0     ; 0    ;
+; Unconstrained Output Ports      ; 0     ; 0    ;
+; Unconstrained Output Port Paths ; 0     ; 0    ;
++---------------------------------+-------+------+
+
+
++------------------------------------+
+; TimeQuest Timing Analyzer Messages ;
++------------------------------------+
+Info: *******************************************************************
+Info: Running Quartus II 64-Bit TimeQuest Timing Analyzer
+    Info: Version 13.0.0 Build 156 04/24/2013 SJ Web Edition
+    Info: Processing started: Thu Nov 05 18:17:00 2026
+Info: Command: quartus_sta lab1 -c lab1
+Info: qsta_default_script.tcl version: #1
+Warning (20028): Parallel compilation is not licensed and has been disabled
+Info (21077): Low junction temperature is 0 degrees C
+Info (21077): High junction temperature is 85 degrees C
+Info (332104): Reading SDC File: 'lab1.sdc'
+Warning (332153): Family doesn't support jitter analysis.
+Info: Found TIMEQUEST_REPORT_SCRIPT_INCLUDE_DEFAULT_ANALYSIS = ON
+Info: Analyzing Slow Model
+Info (332146): Worst-case setup slack is 11.330
+    Info (332119):     Slack End Point TNS Clock 
+    Info (332119): ========= ============= =====================
+    Info (332119):    11.330         0.000 C 
+Info (332146): Worst-case hold slack is 0.633
+    Info (332119):     Slack End Point TNS Clock 
+    Info (332119): ========= ============= =====================
+    Info (332119):     0.633         0.000 C 
+Info (332140): No Recovery paths to report
+Info (332140): No Removal paths to report
+Info (332146): Worst-case minimum pulse width slack is 8.889
+    Info (332119):     Slack End Point TNS Clock 
+    Info (332119): ========= ============= =====================
+    Info (332119):     8.889         0.000 C 
+Info (332001): The selected device family is not supported by the report_metastability command.
+Info: Analyzing Fast Model
+Info (332146): Worst-case setup slack is 16.056
+    Info (332119):     Slack End Point TNS Clock 
+    Info (332119): ========= ============= =====================
+    Info (332119):    16.056         0.000 C 
+Info (332146): Worst-case hold slack is 0.245
+    Info (332119):     Slack End Point TNS Clock 
+    Info (332119): ========= ============= =====================
+    Info (332119):     0.245         0.000 C 
+Info (332140): No Recovery paths to report
+Info (332140): No Removal paths to report
+Info (332146): Worst-case minimum pulse width slack is 9.000
+    Info (332119):     Slack End Point TNS Clock 
+    Info (332119): ========= ============= =====================
+    Info (332119):     9.000         0.000 C 
+Info (332001): The selected device family is not supported by the report_metastability command.
+Info (332101): Design is fully constrained for setup requirements
+Info (332101): Design is fully constrained for hold requirements
+Info: Quartus II 64-Bit TimeQuest Timing Analyzer was successful. 0 errors, 2 warnings
+    Info: Peak virtual memory: 4555 megabytes
+    Info: Processing ended: Thu Nov 05 18:17:00 2026
+    Info: Elapsed time: 00:00:00
+    Info: Total CPU time (on all processors): 00:00:00
+
+
